@@ -30,18 +30,22 @@ CREATE TABLE `destination` (
   `id` int NOT NULL,
   `location` varchar(255) NOT NULL,
   `price` int NOT NULL,
-  `tour_operator_id` int NOT NULL
+  `tour_operator_id` int NOT NULL,
+  `image_data` longblob DEFAULT NULL,
+  `image_mime_type` varchar(100) DEFAULT NULL,
+  `latitude` decimal(10,7) DEFAULT NULL,
+  `longitude` decimal(10,7) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 --
 -- Dumping data for table `destination`
 --
 
-INSERT INTO `destination` (`id`, `location`, `price`, `tour_operator_id`) VALUES
-(1, 'Rome', 1650, 2),
-(2, 'Londres', 1100, 2),
-(3, 'Monaco', 1390, 1),
-(4, 'Tunis', 2390, 3);
+INSERT INTO `destination` (`id`, `location`, `price`, `tour_operator_id`, `latitude`, `longitude`) VALUES
+(1, 'Rome', 1650, 2, 41.9028000, 12.4964000),
+(2, 'Londres', 1100, 2, 51.5072000, -0.1276000),
+(3, 'Monaco', 1390, 1, 43.7384000, 7.4246000),
+(4, 'Tunis', 2390, 3, 36.8065000, 10.1815000);
 
 -- --------------------------------------------------------
 

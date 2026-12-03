@@ -7,7 +7,7 @@ class="flex flex-col gap-5 max-w-md">
 
         <label for="name">Nom du TourOperator :</label>
         <input type="text" id="name" name="name" required 
-        class="bg-white text-black rounded-lg p-2 border-3 border-green-500 w-110 h-11">
+        class="bg-white text-black rounded-lg p-2 border-3 border-sky-500 w-110 h-11">
 
     </div>
 
@@ -15,13 +15,13 @@ class="flex flex-col gap-5 max-w-md">
 
         <label for="link">Lien du TourOperator :</label>
         <input type="url" id="link" name="link" required 
-        class="bg-white text-black rounded-lg p-2 border-3 border-green-500 w-110 h-11">
+        class="bg-white text-black rounded-lg p-2 border-3 border-sky-500 w-110 h-11">
 
     </div>
 
     <button type="submit" name="addTourOperator"
-    class="bg-green-600 border-green-500 hover:bg-green-700 
-    hover:border-green-600 border-3 rounded-lg p-3 w-110 h-13">
+    class="bg-sky-600 border-sky-500 hover:bg-sky-700 
+    hover:border-sky-600 border-3 rounded-lg p-3 w-110 h-13">
 
         Ajouter le TourOperator
 

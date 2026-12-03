@@ -40,6 +40,33 @@
 
         }
 
+        public function getDestinationsForHub(): array {
+
+            $request = $this->bdd->query(
+                "SELECT destination.*
+                FROM destination
+                INNER JOIN (
+                    SELECT MIN(id) AS id
+                    FROM destination
+                    GROUP BY location
+                ) AS hub_destination ON destination.id = hub_destination.id
+                ORDER BY destination.location"
+            );
+
+            $destinationDatas = $request->fetchAll(PDO::FETCH_ASSOC);
+
+            $destinations = [];
+
+            foreach ($destinationDatas as $destinationData) {
+
+                $destinations[] = new Destination($destinationData);
+
+            }
+
+            return $destinations;
+
+        }
+
         public function getOperatorByDestination(int $destinationId): array {
 
             $request = $this->bdd->prepare(
@@ -159,17 +186,35 @@
 
             $request = $this->bdd->prepare(
                 
-                "INSERT INTO destination (location, price, tour_operator_id)
-                Values                   (:location, :price, :tour_operator_id)"
+                "INSERT INTO destination (
+                    location, price, tour_operator_id, image_data, image_mime_type, latitude, longitude
+                )
+                Values (
+                    :location, :price, :tour_operator_id, :image_data, :image_mime_type, :latitude, :longitude
+                )"
                 
             );
-            $request->execute([
 
-                'location' => $destination->getLocation(), 
-                'price' => $destination->getPrice(), 
-                'tour_operator_id' => $destination->getTourOperatorId()
-
-            ]);
+            $request->bindValue(':location', $destination->getLocation());
+            $request->bindValue(':price', $destination->getPrice(), PDO::PARAM_INT);
+            $request->bindValue(':tour_operator_id', $destination->getTourOperatorId(), PDO::PARAM_INT);
+            $request->bindValue(
+                ':image_data',
+                $destination->getImageData(),
+                $destination->getImageData() === null ? PDO::PARAM_NULL : PDO::PARAM_LOB
+            );
+            $request->bindValue(':image_mime_type', $destination->getImageMimeType());
+            $request->bindValue(
+                ':latitude',
+                $destination->getLatitude() === null ? null : (string) $destination->getLatitude(),
+                $destination->getLatitude() === null ? PDO::PARAM_NULL : PDO::PARAM_STR
+            );
+            $request->bindValue(
+                ':longitude',
+                $destination->getLongitude() === null ? null : (string) $destination->getLongitude(),
+                $destination->getLongitude() === null ? PDO::PARAM_NULL : PDO::PARAM_STR
+            );
+            $request->execute();
 
         }
             public function getLowestPricesByOperator(): array {

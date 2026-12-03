@@ -5,8 +5,19 @@ destinationCards.forEach(destination => {
 
     destination.addEventListener('mouseenter', () => {
 
-        const lat = Number(destination.dataset.lat);
-        const lon = Number(destination.dataset.lon);
+        const latitude = destination.dataset.lat;
+        const longitude = destination.dataset.lon;
+
+        if (latitude === undefined || latitude === '' || longitude === undefined || longitude === '') {
+            return;
+        }
+
+        const lat = Number(latitude);
+        const lon = Number(longitude);
+
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+            return;
+        }
 
         console.log("Destination survolée :", destination);
         console.log("Coordonnées :", lat, lon);
