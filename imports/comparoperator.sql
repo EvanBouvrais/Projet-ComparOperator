@@ -15,7 +15,7 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
+/*!40101 SET NAMES utf8mb4_unicode_ci */;
 
 --
 -- Database: `comparoperator`
@@ -35,7 +35,7 @@ CREATE TABLE `destination` (
   `image_mime_type` varchar(100) DEFAULT NULL,
   `latitude` decimal(10,7) DEFAULT NULL,
   `longitude` decimal(10,7) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `destination`
@@ -57,7 +57,7 @@ CREATE TABLE `review` (
   `message` varchar(255) NOT NULL,
   `author` varchar(255) NOT NULL,
   `tour_operator_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `review`
@@ -81,7 +81,7 @@ CREATE TABLE `tour_operator` (
   `grade_count` int NOT NULL DEFAULT '0',
   `grade_total` int NOT NULL DEFAULT '0',
   `is_premium` tinyint(1) NOT NULL DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `tour_operator`
