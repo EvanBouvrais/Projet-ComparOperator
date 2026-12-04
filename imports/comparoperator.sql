@@ -35,7 +35,7 @@ CREATE TABLE `destination` (
   `image_mime_type` varchar(100) DEFAULT NULL,
   `latitude` decimal(10,7) DEFAULT NULL,
   `longitude` decimal(10,7) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `destination`
@@ -57,7 +57,7 @@ CREATE TABLE `review` (
   `message` varchar(255) NOT NULL,
   `author` varchar(255) NOT NULL,
   `tour_operator_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `review`
@@ -74,6 +74,7 @@ INSERT INTO `review` (`id`, `message`, `author`, `tour_operator_id`) VALUES
 --
 -- Table structure for table `tour_operator`
 --
+
 CREATE TABLE `tour_operator` (
   `id` int NOT NULL,
   `name` varchar(255) NOT NULL,
@@ -81,7 +82,7 @@ CREATE TABLE `tour_operator` (
   `grade_count` int NOT NULL DEFAULT '0',
   `grade_total` int NOT NULL DEFAULT '0',
   `is_premium` tinyint(1) NOT NULL DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `tour_operator`
