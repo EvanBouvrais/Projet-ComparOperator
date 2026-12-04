@@ -15,7 +15,7 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
+/*!40101 SET NAMES utf8mb4_unicode_ci */;
 
 --
 -- Database: `comparoperator`
@@ -30,18 +30,22 @@ CREATE TABLE `destination` (
   `id` int NOT NULL,
   `location` varchar(255) NOT NULL,
   `price` int NOT NULL,
-  `tour_operator_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+  `tour_operator_id` int NOT NULL,
+  `image_data` longblob DEFAULT NULL,
+  `image_mime_type` varchar(100) DEFAULT NULL,
+  `latitude` decimal(10,7) DEFAULT NULL,
+  `longitude` decimal(10,7) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `destination`
 --
 
-INSERT INTO `destination` (`id`, `location`, `price`, `tour_operator_id`) VALUES
-(1, 'Rome', 1650, 2),
-(2, 'Londres', 1100, 2),
-(3, 'Monaco', 1390, 1),
-(4, 'Tunis', 2390, 3);
+INSERT INTO `destination` (`id`, `location`, `price`, `tour_operator_id`, `latitude`, `longitude`) VALUES
+(1, 'Rome', 1650, 2, 41.9028000, 12.4964000),
+(2, 'Londres', 1100, 2, 51.5072000, -0.1276000),
+(3, 'Monaco', 1390, 1, 43.7384000, 7.4246000),
+(4, 'Tunis', 2390, 3, 36.8065000, 10.1815000);
 
 -- --------------------------------------------------------
 
@@ -53,7 +57,7 @@ CREATE TABLE `review` (
   `message` varchar(255) NOT NULL,
   `author` varchar(255) NOT NULL,
   `tour_operator_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `review`
@@ -77,7 +81,7 @@ CREATE TABLE `tour_operator` (
   `grade_count` int NOT NULL DEFAULT '0',
   `grade_total` int NOT NULL DEFAULT '0',
   `is_premium` tinyint(1) NOT NULL DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `tour_operator`

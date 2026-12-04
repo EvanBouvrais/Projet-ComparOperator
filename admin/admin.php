@@ -49,16 +49,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="/Projet-ComparOperator/styles/output.css" rel="stylesheet">
     <title>Admin</title>
+    <link rel="icon" type="image/png" href="../assets/images/ComparOperator-icon.png">
 </head>
 
 <body class="w-screen h-screen overflow-hidden bg-cover bg-center bg-no-repeat 
-bg-[url('../assets/backgrounds/admin-background.jpg')] text-white">
+bg-[url('../assets/backgrounds/bg-cloudy-sky.png')] text-white">
 
     <!-- Fenêtre pop-up de connexion -->
     <section id="fenetreConnexion"
     class="<?= $accessGranted ? 'hidden' : 'flex' ?> fixed inset-0 z-50 bg-black/60 items-center justify-center p-4">
 
-        <div class="bg-[#1a1f1b] border-green-500 border-3 rounded-xl p-6 w-full max-w-md">
+        <div class="bg-[#1a1f1b] border-sky-500 border-3 rounded-xl p-6 w-full max-w-md">
 
             <div class="flex justify-between items-center mb-4">
 
@@ -85,7 +86,7 @@ bg-[url('../assets/backgrounds/admin-background.jpg')] text-white">
                     name="password"
                     required
                     autofocus
-                    class="w-full rounded-md p-2 bg-[#121413] text-white border-green-500 border"
+                    class="w-full rounded-md p-2 bg-[#121413] text-white border-sky-500 border"
                     placeholder="le mot de passe c'est Admin le dit à personne"
                 >
 
@@ -96,8 +97,8 @@ bg-[url('../assets/backgrounds/admin-background.jpg')] text-white">
                 <?php } ?>
 
                 <button type="submit"
-                class="w-full bg-green-600 hover:bg-green-700 border-3
-                border-green-500 hover:border-green-600 text-white rounded-md p-2">
+                class="w-full bg-sky-600 hover:bg-sky-700 border-3
+                border-sky-500 hover:border-sky-600 text-white rounded-md p-2">
 
                     Se connecter
                     
@@ -138,7 +139,7 @@ bg-[url('../assets/backgrounds/admin-background.jpg')] text-white">
 
 
 
-                <section id="sectionAddDestination" class="hidden flex-col justify-center">
+                <section id="sectionAddDestination" class="hidden flex-col justify-center w-full">
 
                     <?php 
                         include __DIR__ . "/../partials/admin/sectionAddDestination.php";

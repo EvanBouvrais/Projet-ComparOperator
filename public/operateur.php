@@ -82,7 +82,9 @@
         @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap');
     </style>
 
-    <title>DESTINÉTION - Tour-opérateurs</title>
+    <title>ComparOperator - Tour-operators</title>
+    <link rel="icon" type="image/png" href="../assets/images/ComparOperator-icon.png">
+    
 </head>
 
 <body data-selected-operator="<?= $selectedOperatorId ?>"

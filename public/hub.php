@@ -1,7 +1,9 @@
 <?php
+require_once __DIR__ . '/../utils/autoloader.php';
+require_once __DIR__ . '/../utils/db_connect.php';
 
-
-
+$manager = new Manager($db);
+$destinations = $manager->getDestinationsForHub();
 ?>
 
 <!DOCTYPE html>
@@ -11,7 +13,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="../styles/output.css" rel="stylesheet">
     <style>@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap');</style>
-    <title>Hub</title>
+    <title>ComparOperator</title>
+    <link rel="icon" type="image/png" href="../assets/images/ComparOperator-icon.png">
 </head>
 
 <body class="font-['Anton'] bg-[url('../assets/backgrounds/ciel.png')] bg-cover bg-center bg-no-repeat bg-fixed min-h-screen">
@@ -59,59 +62,24 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
 
-                <a href="operateur.php?location=Tokyo" class="destination-card flex flex-col cursor-pointer" data-lat="35.6762" data-lon="139.6503">
-                    <div class="bg-white rounded-xl h-40 p-4 bg-[url('../assets/images/japon.png')] bg-cover bg-center hover:scale-105 transition duration-300"></div>
-                    <h2 class="text-center text-3xl mt-2">TOKYO</h2>
-                    <p class="font-['Inter'] text-sm text-gray-600">Découvrez une ville entre traditions et modernité.</p>
-                </a>
-
-                <a href="operateur.php?location=New%20York" class="destination-card flex flex-col cursor-pointer" data-lat="25.7617" data-lon="-80.1918">
-                    <div class="bg-white rounded-xl h-40 p-4 bg-[url('../assets/images/ViceCity.png')] bg-cover bg-center hover:scale-105 transition duration-300"></div>
-                    <h2 class="text-center text-3xl mt-2">VICE CITY</h2>
-                    <p class="font-['Inter'] text-sm text-gray-600">Explorez la ville qui ne dort jamais dans l'État de Leonida.</p>
-                </a>
-
-                <a href="operateur.php?location=Banff" class="destination-card flex flex-col cursor-pointer" data-lat="51.1784" data-lon="-115.5708">
-                    <div class="bg-white rounded-xl h-40 p-4 bg-[url('../assets/images/canada.png')] bg-cover bg-center hover:scale-105 transition duration-300"></div>
-                    <h2 class="text-center text-3xl mt-2">BANFF</h2>
-                    <p class="font-['Inter'] text-sm text-gray-600">Évadez-vous au cœur des montagnes canadiennes.</p>
-                </a>
-
-                <a href="operateur.php?location=Oia" class="destination-card flex flex-col cursor-pointer" data-lat="36.4618" data-lon="25.3753">
-                    <div class="bg-white rounded-xl h-40 p-4 bg-[url('../assets/images/grece.png')] bg-cover bg-center hover:scale-105 transition duration-300"></div>
-                    <h2 class="text-center text-3xl mt-2">OIA</h2>
-                    <p class="font-['Inter'] text-sm text-gray-600">Admirez les maisons blanches et la mer Égée.</p>
-                </a>
-
-                <a href="operateur.php?location=Bangkok" class="destination-card flex flex-col cursor-pointer" data-lat="13.7563" data-lon="100.5018">
-                    <div class="bg-white rounded-xl h-40 p-4 bg-[url('../assets/images/tahilande.png')] bg-cover bg-center hover:scale-105 transition duration-300"></div>
-                    <h2 class="text-center text-3xl mt-2">BANGKOK</h2>
-                    <p class="font-['Inter'] text-sm text-gray-600">Découvrez ses temples et ses marchés animés.</p>
-                </a>
-
-                <a href="operateur.php?location=Rome" class="destination-card flex flex-col cursor-pointer" data-lat="41.9028" data-lon="12.4964">
-                    <div class="bg-white rounded-xl h-40 p-4 bg-[url('../assets/images/italie.png')] bg-cover bg-center hover:scale-105 transition duration-300"></div>
-                    <h2 class="text-center text-3xl mt-2">ROME</h2>
-                    <p class="font-['Inter'] text-sm text-gray-600">Découvrez les monuments de la ville éternelle.</p>
-                </a>
-
-                <a href="operateur.php?location=Marrakech" class="destination-card flex flex-col cursor-pointer" data-lat="31.6295" data-lon="-7.9811">
-                    <div class="bg-white rounded-xl h-40 p-4 bg-[url('../assets/images/maroc.png')] bg-cover bg-center hover:scale-105 transition duration-300"></div>
-                    <h2 class="text-center text-3xl mt-2">MARRAKECH</h2>
-                    <p class="font-['Inter'] text-sm text-gray-600">Explorez ses souks et ses palais historiques.</p>
-                </a>
-
-                <a href="operateur.php?location=Monaco" class="destination-card flex flex-col cursor-pointer" data-lat="43.7384" data-lon="7.4246">
-                    <div class="bg-white rounded-xl h-40 p-4 bg-[url('../assets/images/fish.png')] bg-cover bg-center hover:scale-105 transition duration-300"></div>
-                    <h2 class="text-center text-3xl mt-2">MONACO</h2>
-                    <p class="font-['Inter'] text-sm text-gray-600">Découvrez les merveilles de la Méditerranée.</p>
-                </a>
-
-                <a href="operateur.php?location=Barcelone" class="destination-card flex flex-col cursor-pointer" data-lat="41.3874" data-lon="2.1686">
-                    <div class="bg-white rounded-xl h-40 p-4 bg-[url('../assets/images/espagne.png')] bg-cover bg-center hover:scale-105 transition duration-300"></div>
-                    <h2 class="text-center text-3xl mt-2">BARCELONE</h2>
-                    <p class="font-['Inter'] text-sm text-gray-600">Profitez du soleil et de l'architecture catalane.</p>
-                </a>
+                <?php foreach ($destinations as $destination): ?>
+                    <a href="operateur.php?location=<?= rawurlencode($destination->getLocation()) ?>"
+                    class="destination-card flex flex-col cursor-pointer"
+                    data-lat="<?= htmlspecialchars((string) $destination->getLatitude(), ENT_QUOTES, 'UTF-8') ?>"
+                    data-lon="<?= htmlspecialchars((string) $destination->getLongitude(), ENT_QUOTES, 'UTF-8') ?>">
+                        <?php if ($destination->getImageData() !== null && $destination->getImageMimeType() !== null): ?>
+                            <img
+                                src="data:<?= htmlspecialchars($destination->getImageMimeType(), ENT_QUOTES, 'UTF-8') ?>;base64,<?= base64_encode($destination->getImageData()) ?>"
+                                alt="<?= htmlspecialchars($destination->getLocation(), ENT_QUOTES, 'UTF-8') ?>"
+                                class="rounded-xl h-40 w-full object-cover hover:scale-105 transition duration-300">
+                        <?php else: ?>
+                            <div class="bg-gray-200 rounded-xl h-40 p-4"></div>
+                        <?php endif; ?>
+                        <h2 class="text-center text-3xl mt-2">
+                            <?= htmlspecialchars(mb_strtoupper($destination->getLocation(), 'UTF-8'), ENT_QUOTES, 'UTF-8') ?>
+                        </h2>
+                    </a>
+                <?php endforeach; ?>
 
             </div>
 
