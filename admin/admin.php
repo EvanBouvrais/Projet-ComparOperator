@@ -2,6 +2,11 @@
 
     session_start();
 
+    $projectBasePath = rtrim(dirname(dirname($_SERVER['SCRIPT_NAME'])), '/\\');
+    $adminUrl = $projectBasePath . '/admin/admin.php';
+    $logoutUrl = $projectBasePath . '/admin/logout.php';
+    $hubUrl = $projectBasePath . '/public/hub.php';
+
     $passwordHash = '$2y$10$6ZrU/B1q4oFgktgEMJvCL.kABLbBW7.UZcm3ECaWK0fJgkSxwRGsa';
 
     $error = '';
@@ -13,7 +18,7 @@
     session_regenerate_id(true);
     $_SESSION['admin_authenticated'] = true;
 
-    header('Location: /Projet-ComparOperator/admin/admin.php');
+    header('Location: ' . $adminUrl);
     exit;
 
     } else {
@@ -47,12 +52,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="/Projet-ComparOperator/styles/output.css" rel="stylesheet">
+    <link href="<?= htmlspecialchars($projectBasePath . '/styles/output.css', ENT_QUOTES, 'UTF-8') ?>" rel="stylesheet">
     <title>Admin</title>
     <link rel="icon" type="image/png" href="../assets/images/ComparOperator-icon.png">
 </head>
 
-<body class="w-screen h-screen overflow-hidden bg-cover bg-center bg-no-repeat 
+<body data-hub-url="<?= htmlspecialchars($hubUrl, ENT_QUOTES, 'UTF-8') ?>"
+class="w-screen h-screen overflow-hidden bg-cover bg-center bg-no-repeat
 bg-[url('../assets/backgrounds/bg-cloudy-sky.png')] text-white">
 
     <!-- Fenêtre pop-up de connexion -->
@@ -74,7 +80,7 @@ bg-[url('../assets/backgrounds/bg-cloudy-sky.png')] text-white">
 
             </div>
 
-            <form action="/Projet-ComparOperator/admin/admin.php" method="POST" class="flex flex-col gap-4">
+            <form action="<?= htmlspecialchars($adminUrl, ENT_QUOTES, 'UTF-8') ?>" method="POST" class="flex flex-col gap-4">
 
                 <label for="password" class="text-white">
                     Mot de passe
@@ -163,6 +169,6 @@ bg-[url('../assets/backgrounds/bg-cloudy-sky.png')] text-white">
 
     <?php } ?>
 
-<script src="/Projet-ComparOperator/scripts/admin.js"></script>
+<script src="<?= htmlspecialchars($projectBasePath . '/scripts/admin.js', ENT_QUOTES, 'UTF-8') ?>"></script>
 </body>
 </html>

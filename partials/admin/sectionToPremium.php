@@ -4,7 +4,7 @@
 
 <h2 class="text-xl mb-6">Passer un TourOperator en Premium</h2>
 
-<form action="/Projet-ComparOperator/admin/admin.php" method="POST"
+<form action="<?= htmlspecialchars($adminUrl, ENT_QUOTES, 'UTF-8') ?>" method="POST"
 class="flex flex-col gap-5 max-w-md">
 
     <div class="flex flex-col gap-2">

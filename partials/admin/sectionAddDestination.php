@@ -8,7 +8,7 @@
     <p class="text-red-400 mb-4"><?= htmlspecialchars($destinationError, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>
 
-<form action="/Projet-ComparOperator/admin/admin.php" method="POST" enctype="multipart/form-data"
+<form action="<?= htmlspecialchars($adminUrl, ENT_QUOTES, 'UTF-8') ?>" method="POST" enctype="multipart/form-data"
 class="flex flex-col gap-5 w-full">
 
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 w-full">

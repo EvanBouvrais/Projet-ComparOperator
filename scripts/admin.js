@@ -34,5 +34,5 @@ buttons.forEach(button => {
 /////////////////////////
 
 function closeConnexion() {
-    window.location.href = "/Projet-ComparOperator/public/hub.php";
+    window.location.href = document.body.dataset.hubUrl;
 }
