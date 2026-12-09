@@ -1,14 +1,17 @@
 <?php
 
     try {
-        $dsn = "mysql:HOST=localhost;dbname=comparoperator";
+        $dsn = "mysql:host=localhost;dbname=evanbouvrais_comparoperator;charset=utf8mb4";
         $user = "root";
         $password = "";
 
-        $db = new PDO($dsn, $user, $password);
+        $db = new PDO($dsn, $user, $password, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+        ]);
     } catch (\PDOException $error) {
-        header("location: ../public/home.php?error=connexion");
-        exit;
+        error_log('ComparOperator database connection failed: ' . $error->getMessage());
+        http_response_code(503);
+        exit('Service temporairement indisponible : connexion à la base de données impossible.');
     }
 
 ?>
