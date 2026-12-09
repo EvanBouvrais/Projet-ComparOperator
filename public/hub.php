@@ -17,7 +17,7 @@ $destinations = $manager->getDestinationsForHub();
     <link rel="icon" type="image/png" href="../assets/images/ComparOperator-icon.png">
 </head>
 
-<body class="font-['Anton'] bg-[url('../assets/backgrounds/ciel.png')] bg-cover bg-center bg-no-repeat bg-fixed min-h-screen">
+<body class="font-['Anton'] bg-[url('../assets/backgrounds/Ciel.png')] bg-cover bg-center bg-no-repeat bg-fixed min-h-screen">
 
     <main class="bg-[#f5f5f5] m-4 md:m-10 xl:m-25 rounded-[35px] border-15 border-[#EDE9E9]/40 bg-clip-padding">
 

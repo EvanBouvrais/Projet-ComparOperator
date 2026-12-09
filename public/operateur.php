@@ -88,7 +88,7 @@
 </head>
 
 <body data-selected-operator="<?= $selectedOperatorId ?>"
-class="font-['Anton'] bg-[url('../assets/backgrounds/ciel.png')] bg-cover bg-center bg-no-repeat bg-fixed min-h-screen">
+class="font-['Anton'] bg-[url('../assets/backgrounds/Ciel.png')] bg-cover bg-center bg-no-repeat bg-fixed min-h-screen">
 
     <main class="cadre-operateur bg-[#f5f5f5] m-25 rounded-[35px] border-15 border-[#EDE9E9]/40 bg-clip-padding">
 
